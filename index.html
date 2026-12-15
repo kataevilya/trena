@@ -5,465 +5,417 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Математический тренажёр</title>
     <style>
-        * {
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --card-soft: #263449;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #7dd3fc;
-            --accent-text: #082f49;
-            --ok: #22c55e;
-            --err: #ef4444;
-            --border: rgba(148, 163, 184, 0.18);
+            --bg-canvas: #0b0f17;
+            --bg-surface: #111827;
+            --bg-card: #161f33;
+            --bg-pill: rgba(99, 102, 241, 0.14);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-accent: rgba(129, 140, 248, 0.35);
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.28);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-            background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
-            color: var(--text);
             min-height: 100vh;
-            padding: 36px 16px;
-            line-height: 1.5;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.22), transparent),
+                radial-gradient(ellipse 50% 35% at 85% 20%, rgba(14, 165, 233, 0.1), transparent);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .wrapper {
-            max-width: 760px;
+        .container {
+            max-width: 920px;
             margin: 0 auto;
+            padding: 48px 20px 64px;
+        }
+
+        /* Навигация */
+        .topbar {
             display: flex;
-            flex-direction: column;
-            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 20px;
+            margin-bottom: 36px;
+            background: rgba(17, 24, 39, 0.72);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-pill);
         }
 
-        .card {
-            background: rgba(30, 41, 59, 0.92);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 28px;
-            box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
-        }
-
-        .hero {
-            text-align: center;
-        }
-
-        .pill {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.14);
-            color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 999px;
-            padding: 5px 14px;
-            font-size: 0.85rem;
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             font-weight: 600;
-            margin-bottom: 12px;
+            font-size: 0.95rem;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            text-decoration: none;
         }
 
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: -0.02em;
-        }
-
-        .subtitle {
-            color: var(--muted);
-            font-size: 1.05rem;
-            max-width: 520px;
-            margin: 0 auto;
-        }
-
-        .controls {
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #38bdf8);
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
+            place-items: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .topbar-meta {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Главный блок */
+        .hero {
+            background: linear-gradient(180deg, rgba(22, 31, 51, 0.9) 0%, rgba(17, 24, 39, 0.95) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 48px 40px;
+            margin-bottom: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #c7d2fe;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-pill);
             margin-bottom: 20px;
         }
 
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #818cf8;
         }
 
-        .field label {
-            font-size: 0.85rem;
-            color: var(--muted);
-            font-weight: 600;
-        }
-
-        .field select,
-        .answer-input {
-            background: var(--card-soft);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 11px 14px;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .field select:focus,
-        .answer-input:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-        }
-
-        .problem-box {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 32px 18px;
-            text-align: center;
-            font-size: 2.6rem;
+        h1 {
+            font-size: clamp(2rem, 4.5vw, 3rem);
             font-weight: 700;
-            margin-bottom: 18px;
-            transition: border-color 0.2s, background 0.2s, color 0.2s;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            max-width: 18ch;
         }
 
-        .problem-box.correct {
-            border-color: var(--ok);
-            background: rgba(34, 197, 94, 0.12);
-            color: #86efac;
+        .hero-description {
+            font-size: 1.06rem;
+            color: var(--text-secondary);
+            max-width: 58ch;
+            margin-bottom: 32px;
         }
 
-        .problem-box.wrong {
-            border-color: var(--err);
-            background: rgba(239, 68, 68, 0.12);
-            color: #fca5a5;
-        }
-
-        .answer-area {
+        .actions {
             display: flex;
-            gap: 12px;
-            justify-content: center;
+            align-items: center;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
-        .answer-input {
-            width: 190px;
-            text-align: center;
-            font-size: 1.4rem;
-            font-weight: 700;
-        }
-
-        .btn {
-            border: none;
-            border-radius: 14px;
-            padding: 12px 22px;
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 28px;
             font-size: 1rem;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            transition: transform 0.12s, background-color 0.2s, opacity 0.2s;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--accent), #4f46e5);
+            border: 1px solid rgba(165, 180, 252, 0.35);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            box-shadow: 0 10px 28px var(--accent-glow);
+            transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
-        .btn:active:not(:disabled) {
-            transform: scale(0.98);
+        .download-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+            box-shadow: 0 14px 34px rgba(99, 102, 241, 0.38);
         }
 
-        .btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
+        .download-btn:active {
+            transform: translateY(0);
         }
 
-        .btn-primary {
-            background: var(--accent);
-            color: var(--accent-text);
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            background: var(--accent-hover);
-        }
-
-        .btn-soft {
-            background: var(--card-soft);
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-
-        .btn-soft:hover:not(:disabled) {
-            background: #334155;
-        }
-
-        .message {
-            min-height: 24px;
-            text-align: center;
-            margin-top: 12px;
-            font-size: 0.95rem;
-            color: var(--accent);
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .stat {
-            background: rgba(15, 23, 42, 0.55);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 14px;
-            text-align: center;
-        }
-
-        .stat span {
-            display: block;
-            font-size: 0.82rem;
-            color: var(--muted);
-            margin-bottom: 2px;
-        }
-
-        .stat strong {
-            font-size: 1.4rem;
-        }
-
-        .footer {
-            text-align: center;
-            color: var(--muted);
+        .file-caption {
             font-size: 0.88rem;
+            color: var(--text-secondary);
         }
 
-        @media (max-width: 600px) {
-            .card {
-                padding: 20px;
-                border-radius: 20px;
+        .file-caption code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.84rem;
+            color: #e5e7eb;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 3px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Сетка возможностей */
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin: 32px 0 16px;
+            padding: 0 4px;
+        }
+
+        .section-head h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .section-head span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .feature-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            background: var(--bg-card);
+            border-color: var(--border-accent);
+        }
+
+        .feature-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--bg-pill);
+            border: 1px solid var(--border-accent);
+            color: #a5b4fc;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-card p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        /* Карточка запуска */
+        .launch-card {
+            margin-top: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .launch-card h3 {
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .launch-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .steps-inline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: #d1d5db;
+        }
+
+        .step-chip {
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Подвал */
+        .footer {
+            margin-top: 32px;
+            padding: 20px 8px 0;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 24px 16px 48px;
             }
-            h1 {
-                font-size: 1.7rem;
+            .hero {
+                padding: 32px 22px;
+                border-radius: 22px;
             }
-            .controls,
-            .stats {
+            .features {
                 grid-template-columns: 1fr;
             }
-            .problem-box {
-                font-size: 2rem;
-                padding: 24px 12px;
+            .download-btn {
+                width: 100%;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
-    <div class="wrapper">
-        <header class="card hero">
-            <div class="pill">Устный счёт</div>
-            <h1>Математический тренажёр</h1>
-            <p class="subtitle">Выбирайте сложность и действия, решайте примеры и следите за результатом.</p>
+    <div class="container">
+        <header class="topbar">
+            <a href="#" class="brand">
+                <span class="brand-mark">+−</span>
+                <span>Математический тренажёр</span>
+            </a>
+            <span class="topbar-meta">Windows · Офлайн</span>
         </header>
 
-        <main class="card">
-            <div class="controls">
-                <div class="field">
-                    <label for="diff">Сложность</label>
-                    <select id="diff">
-                        <option value="easy">Лёгкая</option>
-                        <option value="medium" selected>Средняя</option>
-                        <option value="hard">Сложная</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="ops">Действия</label>
-                    <select id="ops">
-                        <option value="all" selected>+, −, ×, ÷</option>
-                        <option value="pm">Только + и −</option>
-                        <option value="md">Только × и ÷</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="count">Примеров</label>
-                    <select id="count">
-                        <option value="5">5 примеров</option>
-                        <option value="10" selected>10 примеров</option>
-                        <option value="15">15 примеров</option>
-                    </select>
+        <section class="hero">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                <span>Готовый файл для запуска на Windows</span>
+            </div>
+            <h1>Математический тренажёр</h1>
+            <p class="hero-description">
+                Спокойное и наглядное приложение для тренировки устного счёта: настройка
+                сложности, выбор арифметических действий, режим на скорость, звуковой отклик
+                и подробная статистика после каждой сессии.
+            </p>
+            <div class="actions">
+                <a href="Математический_Супер_Тренажер.exe" download="Математический_Супер_Тренажер.exe" class="download-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Скачать тренажёр</span>
+                </a>
+                <div class="file-caption">
+                    Файл: <code>Математический_Супер_Тренажер.exe</code> · Без установки
                 </div>
             </div>
+        </section>
 
-            <div class="problem-box" id="problemBox">Нажмите «Начать»</div>
+        <div class="section-head">
+            <h2>Что внутри</h2>
+            <span>Основные функции</span>
+        </div>
 
-            <div class="answer-area">
-                <input type="number" class="answer-input" id="answerInput" placeholder="Ответ" disabled>
-                <button type="button" class="btn btn-soft" id="checkBtn" disabled>Проверить</button>
-                <button type="button" class="btn btn-primary" id="startBtn">Начать</button>
+        <div class="features">
+            <article class="feature-card">
+                <div class="feature-icon">01</div>
+                <h3>Гибкая настройка</h3>
+                <p>Задавайте время тренировки, количество примеров, уровень сложности и нужные знаки: +/− и ×/÷.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">02</div>
+                <h3>Режим «На скорость»</h3>
+                <p>Ограничение времени на каждый пример помогает быстрее считать в уме и не застревать на одном задании.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">03</div>
+                <h3>Звук и проверка</h3>
+                <p>Мгновенная проверка ответа со встроенными звуковыми сигналами прямо во время занятия.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">04</div>
+                <h3>Статистика и полный экран</h3>
+                <p>Сохранение результатов со списком всех примеров и крупный полноэкранный интерфейс для занятий.</p>
+            </article>
+        </div>
+
+        <section class="launch-card">
+            <div>
+                <h3>Как начать пользоваться</h3>
+                <p>Установка не требуется — всё собрано в одном файле.</p>
             </div>
-
-            <div class="message" id="message"></div>
-
-            <div class="stats">
-                <div class="stat">
-                    <span>Правильно</span>
-                    <strong id="correctCount">0</strong>
-                </div>
-                <div class="stat">
-                    <span>Ошибок</span>
-                    <strong id="errorCount">0</strong>
-                </div>
-                <div class="stat">
-                    <span>Прогресс</span>
-                    <strong id="progressCount">0 / 0</strong>
-                </div>
+            <div class="steps-inline">
+                <span class="step-chip">1. Скачайте файл</span>
+                <span class="step-chip">2. Запустите .exe</span>
+                <span class="step-chip">3. Выберите режим</span>
             </div>
-        </main>
+        </section>
 
         <footer class="footer">
-            Математический тренажёр · Тренировка счёта онлайн
+            <span>Математический тренажёр</span>
+            <span>Математический_Супер_Тренажер.exe</span>
         </footer>
     </div>
-
-    <script>
-        (function () {
-            const diffEl = document.getElementById('diff');
-            const opsEl = document.getElementById('ops');
-            const countEl = document.getElementById('count');
-            const problemBox = document.getElementById('problemBox');
-            const answerInput = document.getElementById('answerInput');
-            const checkBtn = document.getElementById('checkBtn');
-            const startBtn = document.getElementById('startBtn');
-            const messageEl = document.getElementById('message');
-            const correctEl = document.getElementById('correctCount');
-            const errorEl = document.getElementById('errorCount');
-            const progressEl = document.getElementById('progressCount');
-
-            let tasks = [];
-            let current = 0;
-            let correct = 0;
-            let errors = 0;
-            let active = false;
-
-            function rand(min, max) {
-                return Math.floor(Math.random() * (max - min + 1)) + min;
-            }
-
-            function makeTasks(total, diff, ops) {
-                const ranges = {
-                    easy: [1, 15],
-                    medium: [10, 80],
-                    hard: [40, 300]
-                };
-                const mulRanges = {
-                    easy: [2, 6],
-                    medium: [2, 10],
-                    hard: [5, 16]
-                };
-
-                const [minN, maxN] = ranges[diff] || ranges.medium;
-                const [minM, maxM] = mulRanges[diff] || mulRanges.medium;
-                const pool =
-                    ops === 'pm' ? ['+', '-'] :
-                    ops === 'md' ? ['*', '/'] :
-                    ['+', '-', '*', '/'];
-
-                const list = [];
-                for (let i = 0; i < total; i++) {
-                    const op = pool[rand(0, pool.length - 1)];
-                    if (op === '+') {
-                        const a = rand(minN, maxN);
-                        const b = rand(minN, maxN);
-                        list.push({ text: `${a} + ${b} = ?`, answer: a + b });
-                    } else if (op === '-') {
-                        let a = rand(minN, maxN);
-                        let b = rand(minN, maxN);
-                        if (a < b) [a, b] = [b, a];
-                        list.push({ text: `${a} − ${b} = ?`, answer: a - b });
-                    } else if (op === '*') {
-                        const a = rand(minM, maxM);
-                        const b = rand(minM, maxM);
-                        list.push({ text: `${a} × ${b} = ?`, answer: a * b });
-                    } else {
-                        const b = rand(minM, maxM);
-                        const ans = rand(minM, maxM);
-                        list.push({ text: `${b * ans} ÷ ${b} = ?`, answer: ans });
-                    }
-                }
-                return list;
-            }
-
-            function flash(cls, text) {
-                problemBox.classList.remove('correct', 'wrong');
-                if (cls) problemBox.classList.add(cls);
-                messageEl.textContent = text || '';
-                setTimeout(() => problemBox.classList.remove('correct', 'wrong'), 350);
-            }
-
-            function updateStats() {
-                correctEl.textContent = String(correct);
-                errorEl.textContent = String(errors);
-                progressEl.textContent = `${Math.min(current, tasks.length)} / ${tasks.length}`;
-            }
-
-            function showTask() {
-                if (current >= tasks.length) {
-                    active = false;
-                    answerInput.disabled = true;
-                    checkBtn.disabled = true;
-                    startBtn.textContent = 'Начать заново';
-                    problemBox.textContent = 'Готово!';
-                    messageEl.textContent = `Результат: ${correct} из ${tasks.length} верно.`;
-                    updateStats();
-                    return;
-                }
-                problemBox.textContent = tasks[current].text;
-                answerInput.value = '';
-                answerInput.focus();
-                updateStats();
-            }
-
-            function startGame() {
-                const total = Number(countEl.value);
-                tasks = makeTasks(total, diffEl.value, opsEl.value);
-                current = 0;
-                correct = 0;
-                errors = 0;
-                active = true;
-
-                answerInput.disabled = false;
-                checkBtn.disabled = false;
-                startBtn.textContent = 'Заново';
-                messageEl.textContent = 'Введите ответ и нажмите Enter или «Проверить».';
-                showTask();
-            }
-
-            function checkAnswer() {
-                if (!active) return;
-                const raw = answerInput.value.trim();
-                if (raw === '') return;
-                const val = Number(raw);
-                if (!Number.isInteger(val)) return;
-
-                const expected = tasks[current].answer;
-                if (val === expected) {
-                    correct += 1;
-                    flash('correct', 'Правильно!');
-                } else {
-                    errors += 1;
-                    flash('wrong', `Неверно. Правильный ответ: ${expected}`);
-                }
-                current += 1;
-                showTask();
-            }
-
-            startBtn.addEventListener('click', startGame);
-            checkBtn.addEventListener('click', checkAnswer);
-            answerInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    checkAnswer();
-                }
-            });
-        })();
-    </script>
 </body>
 </html>
