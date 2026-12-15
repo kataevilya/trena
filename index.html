@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Математический тренажёр – скачать и демо</title>
+    <title>Математический Супер Тренажёр — скачать и демо</title>
     <style>
         /* Строгий стиль без закруглений */
         * {
@@ -13,131 +13,173 @@
         }
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
-            background: #1a3a2a;
-            color: #fff;
+            background: #142c20;
+            color: #f4f7f5;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             padding: 30px 20px;
+            background-image:
+                linear-gradient(to right, rgba(243, 156, 18, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(243, 156, 18, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
         }
         .container {
-            max-width: 900px;
+            max-width: 920px;
             width: 100%;
-            background: #2a4a3a;
+            background: #223f30;
             border: 3px solid #f39c12;
-            padding: 30px 25px;
-            margin-bottom: 30px;
+            padding: 32px 28px;
+            margin-bottom: 24px;
+            box-shadow: 10px 10px 0 rgba(10, 22, 16, 0.65);
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #b7c9be;
+            border-bottom: 1px solid #3c5f4d;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .status-tag {
+            background: #172d22;
+            border: 1px solid #f39c12;
+            color: #f39c12;
+            padding: 3px 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
         h1 {
-            font-size: 3rem;
-            font-weight: 700;
+            font-size: 2.85rem;
+            font-weight: 800;
             color: #f39c12;
             text-align: center;
             margin-bottom: 8px;
+            letter-spacing: -0.5px;
         }
         .subtitle {
             font-size: 1.2rem;
             text-align: center;
-            color: #ddd;
+            color: #dce6e0;
             border-bottom: 2px solid #f39c12;
-            padding-bottom: 10px;
-            margin-bottom: 25px;
+            padding-bottom: 14px;
+            margin-bottom: 24px;
         }
-        .description {
-            text-align: left;
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+        .feature-card {
+            background: #193125;
+            border: 1px solid #436955;
+            border-left: 4px solid #f39c12;
+            padding: 14px 16px;
+        }
+        .feature-card h3 {
             font-size: 1.05rem;
-            line-height: 1.6;
-            background: #1f3a2a;
-            padding: 20px 25px;
-            border: 1px solid #4a6a4a;
-            margin-bottom: 25px;
+            color: #f39c12;
+            margin-bottom: 4px;
         }
-        .description ul {
-            list-style: none;
-            padding: 0;
-        }
-        .description li {
-            padding: 5px 0 5px 28px;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23f39c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>') left center no-repeat;
-            background-size: 18px;
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #d2ded7;
+            line-height: 1.45;
         }
         .download-area {
             text-align: center;
-            margin: 20px 0 15px;
+            background: #182f24;
+            border: 2px solid #436955;
+            padding: 26px 20px;
+            margin: 20px 0;
         }
         .download-btn {
             display: inline-block;
             background: #f39c12;
-            color: #1a2a1a;
-            font-size: 2rem;
-            font-weight: 700;
-            padding: 18px 50px;
-            border: 2px solid #d48a0a;
+            color: #14221a;
+            font-size: 1.75rem;
+            font-weight: 800;
+            padding: 18px 42px;
+            border: 2px solid #ffd17d;
             text-decoration: none;
-            transition: 0.15s;
+            transition: transform 0.1s, background 0.15s;
             cursor: pointer;
         }
         .download-btn:hover {
-            background: #e08e0b;
-            border-color: #b87808;
+            background: #ffaa1d;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 #0e1c15;
         }
         .download-btn:active {
-            background: #c47e08;
+            background: #d98806;
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
+        .file-name {
+            margin-top: 12px;
+            font-family: Consolas, monospace;
+            font-size: 0.95rem;
+            color: #f7c46c;
         }
         .file-info {
             font-size: 0.9rem;
-            color: #bbb;
+            color: #b7c9be;
             margin-top: 12px;
         }
         .badge {
             display: inline-block;
-            background: #3a5a3a;
-            color: #eee;
-            padding: 3px 15px;
-            border: 1px solid #5a7a5a;
-            margin: 0 5px;
+            background: #2c4e3d;
+            color: #eef5f0;
+            padding: 4px 14px;
+            border: 1px solid #59826d;
+            margin: 3px;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: 700;
         }
         .footnote {
-            margin-top: 25px;
+            margin-top: 24px;
             font-size: 0.9rem;
-            color: #888;
-            border-top: 1px solid #3a5a5a;
-            padding-top: 18px;
+            color: #96aba0;
+            border-top: 1px solid #3c5f4d;
+            padding-top: 16px;
             text-align: center;
         }
 
+        /* Демо-версия */
         .demo-section {
             border-top: 3px solid #f39c12;
-            padding-top: 25px;
-            margin-top: 10px;
+            padding-top: 24px;
+            margin-top: 14px;
         }
         .demo-btn {
             display: inline-block;
             background: #2ecc71;
-            color: #1a2a1a;
-            font-size: 1.8rem;
-            font-weight: 700;
-            padding: 15px 40px;
-            border: 2px solid #27ae60;
+            color: #102117;
+            font-size: 1.55rem;
+            font-weight: 800;
+            padding: 14px 34px;
+            border: 2px solid #82e8ad;
             text-decoration: none;
             cursor: pointer;
-            transition: 0.15s;
-            margin: 10px 0;
+            transition: transform 0.1s, background 0.15s;
         }
         .demo-btn:hover {
             background: #27ae60;
-            border-color: #1e8449;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 #0e1c15;
         }
-
         #demo-container {
             display: none;
             margin-top: 20px;
-            background: #1f3a2a;
-            padding: 20px;
-            border: 2px solid #4a6a4a;
+            background: #182f24;
+            padding: 22px;
+            border: 2px solid #4d7560;
         }
         #demo-container.active {
             display: block;
@@ -147,64 +189,111 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .demo-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         .demo-row label {
-            font-size: 1.2rem;
-            color: #ddd;
+            font-size: 1.05rem;
+            color: #dce6e0;
+            font-weight: 600;
         }
         .demo-row input, .demo-row select {
             padding: 8px 12px;
-            font-size: 1.2rem;
-            background: #2a4a3a;
+            font-size: 1.1rem;
+            background: #254434;
             color: #fff;
-            border: 1px solid #5a7a5a;
+            border: 1px solid #5d8771;
         }
-        .demo-row button {
-            padding: 10px 25px;
-            font-size: 1.2rem;
+        .btn-action {
+            padding: 10px 22px;
+            font-size: 1.1rem;
+            font-weight: 700;
             background: #3498db;
-            border: 2px solid #2980b9;
+            border: 2px solid #7cc2f0;
             color: #fff;
             cursor: pointer;
-            transition: 0.15s;
+            transition: background 0.15s;
         }
-        .demo-row button:hover {
+        .btn-action:hover:not(:disabled) {
             background: #2980b9;
         }
-        .demo-row button:active {
-            background: #1c6ea4;
+        .btn-action:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .btn-stop {
+            background: #c0392b;
+            border-color: #e67e73;
+        }
+        .btn-stop:hover:not(:disabled) {
+            background: #a93226;
         }
         #demo-example {
-            font-size: 3rem;
+            font-size: 2.8rem;
+            font-weight: 700;
             text-align: center;
-            padding: 20px;
-            background: #0f2e1b;
-            border: 2px solid #4a6a4a;
-            margin: 15px 0;
+            padding: 22px 16px;
+            background: #0d2417;
+            border: 2px solid #4d7560;
+            margin: 14px 0;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        #demo-example.is-correct {
+            border-color: #2ecc71;
+            background: #123320;
+        }
+        #demo-example.is-wrong {
+            border-color: #e74c3c;
+            background: #361816;
+        }
+        .answer-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         #demo-answer {
-            font-size: 2rem;
-            padding: 10px;
-            width: 150px;
+            font-size: 1.9rem;
+            padding: 8px 12px;
+            width: 170px;
             text-align: center;
-            background: #2a4a3a;
+            background: #254434;
             color: #fff;
-            border: 2px solid #5a7a5a;
+            border: 2px solid #5d8771;
+        }
+        #demo-feedback {
+            min-height: 24px;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #f1c40f;
         }
         .demo-stats {
-            font-size: 1.2rem;
-            color: #ddd;
-            margin: 10px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 1.15rem;
+            color: #dce6e0;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #3c5f4d;
         }
         .demo-timer {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
+            font-weight: 700;
             color: #f1c40f;
         }
         .demo-pic {
             display: inline-block;
-            margin: 10px;
+            margin: 6px;
             cursor: pointer;
             border: 2px solid transparent;
         }
@@ -214,53 +303,72 @@
         .demo-pic img {
             max-width: 120px;
             height: auto;
+            display: block;
         }
-        /* Адаптивность */
+
+        @media (max-width: 680px) {
+            .grid-features { grid-template-columns: 1fr; }
+        }
         @media (max-width: 600px) {
-            .container { padding: 15px; }
-            h1 { font-size: 2.2rem; }
-            .download-btn { font-size: 1.5rem; padding: 14px 30px; }
-            .demo-btn { font-size: 1.3rem; padding: 12px 25px; }
+            .container { padding: 18px 16px; }
+            h1 { font-size: 2rem; }
+            .download-btn { font-size: 1.3rem; padding: 14px 24px; }
+            .demo-btn { font-size: 1.25rem; padding: 12px 22px; }
             #demo-example { font-size: 2rem; }
-            .demo-row { flex-direction: column; align-items: stretch; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🧮 Математический тренажёр</h1>
-        <div class="subtitle">Интерактивная тренировка устного счёта</div>
+        <div class="top-bar">
+            <span>СБОРКА: СУПЕР-ТРЕНАЖЁР V1.0</span>
+            <span class="status-tag">WINDOWS EXECUTABLE</span>
+        </div>
 
-        <div class="description">
-            <p style="margin-bottom: 10px;"><strong>Возможности:</strong></p>
-            <ul>
-                <li>Настройка времени, количества примеров, сложности</li>
-                <li>Выбор операций: +/– и/или ×/÷</li>
-                <li>Режим «На скорость» – ограниченное время на каждый пример</li>
-                <li>Мгновенная проверка со звуками (в программе)</li>
-                <li>Сохранение результата с подробной статистикой и списком примеров</li>
-                <li>Полноэкранный интерфейс – удобно для детей</li>
-            </ul>
+        <h1>Математический Супер Тренажёр</h1>
+        <div class="subtitle">Интерактивная тренировка устного счёта, скорости и точности</div>
+
+        <div class="grid-features">
+            <div class="feature-card">
+                <h3>Гибкие настройки</h3>
+                <p>Выбор времени, количества примеров, уровня сложности и набора действий (+/– и ×/÷).</p>
+            </div>
+            <div class="feature-card">
+                <h3>Режим «На скорость»</h3>
+                <p>Ограниченный таймер на каждый пример для развития быстрого устного счёта.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Мгновенная проверка и звук</h3>
+                <p>Озвучка верных и ошибочных ответов прямо в программе без отвлечения на меню.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Статистика и полный экран</h3>
+                <p>Сохранение результатов со списком примеров и крупный интерфейс для детей и школьников.</p>
+            </div>
         </div>
 
         <div class="download-area">
-            <a href="main.exe" download class="download-btn">⬇ Скачать .exe</a>
+            <a href="Математический_Супер_Тренажер.exe" download="Математический_Супер_Тренажер.exe" class="download-btn">
+                Скачать Математический_Супер_Тренажер.exe
+            </a>
+            <div class="file-name">Файл: Математический_Супер_Тренажер.exe</div>
             <div class="file-info">
-                <span class="badge">Windows</span>
+                <span class="badge">Windows 7 / 10 / 11</span>
                 <span class="badge">Один файл</span>
                 <span class="badge">Без установки</span>
             </div>
-            <p style="margin-top: 10px; font-size: 0.95rem; color: #ccc;">
-                Скачайте и запустите – сразу готово к работе.
+            <p style="margin-top: 12px; font-size: 0.95rem; color: #c7d6cd;">
+                Скачайте файл и запустите двойным кликом — программа готова к работе.
             </p>
         </div>
 
         <!-- Демо-версия -->
         <div class="demo-section">
-            <button class="demo-btn" id="toggleDemoBtn">▶ Протестировать тренажёр (демо)</button>
+            <button type="button" class="demo-btn" id="toggleDemoBtn">Протестировать тренажёр (демо)</button>
             <div id="demo-container">
-                <h2 style="color: #f39c12; text-align: center; margin-bottom: 15px;">🧪 Демо-версия (урезанный функционал)</h2>
-                <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 15px;">
+                <h2 style="color: #f39c12; text-align: center; margin-bottom: 14px;">Демо-версия (5 примеров, до 5 сек на пример)</h2>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 14px;">
                     <div class="demo-pic" id="boyPic">
                         <img src="assets/boy.png" alt="Мальчик" style="max-width: 120px;" onerror="this.alt='[рисунок]'; this.style.fontSize='20px';">
                     </div>
@@ -270,50 +378,59 @@
                 </div>
 
                 <div class="demo-row">
-                    <label>Сложность:</label>
-                    <select id="demoDiff">
-                        <option value="Легкий">Легкий</option>
-                        <option value="Средний" selected>Средний</option>
-                        <option value="Сложный">Сложный</option>
-                    </select>
-                    <label>Операции:</label>
-                    <select id="demoOps">
-                        <option value="pm">+ и -</option>
-                        <option value="md">× и ÷</option>
-                        <option value="all" selected>Все</option>
-                    </select>
-                    <button id="demoStartBtn">Начать</button>
+                    <div class="demo-group">
+                        <label for="demoDiff">Сложность:</label>
+                        <select id="demoDiff">
+                            <option value="Легкий">Легкий</option>
+                            <option value="Средний" selected>Средний</option>
+                            <option value="Сложный">Сложный</option>
+                        </select>
+                    </div>
+                    <div class="demo-group">
+                        <label for="demoOps">Операции:</label>
+                        <select id="demoOps">
+                            <option value="pm">+ и -</option>
+                            <option value="md">× и ÷</option>
+                            <option value="all" selected>Все</option>
+                        </select>
+                    </div>
+                    <div class="demo-group">
+                        <button type="button" class="btn-action" id="demoStartBtn">Начать</button>
+                        <button type="button" class="btn-action btn-stop" id="demoStopBtn" disabled>Стоп</button>
+                    </div>
                 </div>
 
                 <div id="demo-example">Нажмите «Начать»</div>
-                <div style="text-align: center;">
+                <div class="answer-box">
                     <input type="number" id="demo-answer" placeholder="Ответ" disabled>
-                    <button id="demoCheckBtn" disabled>Ответить</button>
+                    <button type="button" class="btn-action" id="demoCheckBtn" disabled>Ответить</button>
                 </div>
+                <div id="demo-feedback"></div>
+
                 <div class="demo-stats">
-                    <span>Правильно: <span id="demoCorrect">0</span></span>
-                    <span style="margin-left: 20px;">Ошибок: <span id="demoErrors">0</span></span>
-                    <span style="margin-left: 20px;">Пропущено: <span id="demoSkipped">0</span></span>
-                    <span style="margin-left: 20px;" class="demo-timer" id="demoTimer">⏱ 0</span>
+                    <span>Правильно: <strong id="demoCorrect">0</strong></span>
+                    <span>Ошибок: <strong id="demoErrors">0</strong></span>
+                    <span>Пропущено: <strong id="demoSkipped">0</strong></span>
+                    <span class="demo-timer" id="demoTimer">Время: 30с</span>
                 </div>
             </div>
         </div>
 
         <div class="footnote">
-            Версия 1.0 · Для Windows 7/10/11
+            Версия 1.0 · Файл: Математический_Супер_Тренажер.exe · Для Windows 7 / 10 / 11
         </div>
     </div>
 
     <script>
-        // ---------- Демо-версия (JavaScript) ----------
         (function() {
-            console.log('Скрипт демо загружен');
             const demoContainer = document.getElementById('demo-container');
             const toggleBtn = document.getElementById('toggleDemoBtn');
             const startBtn = document.getElementById('demoStartBtn');
+            const stopBtn = document.getElementById('demoStopBtn');
             const checkBtn = document.getElementById('demoCheckBtn');
             const exampleDiv = document.getElementById('demo-example');
             const answerInput = document.getElementById('demo-answer');
+            const feedbackDiv = document.getElementById('demo-feedback');
             const correctSpan = document.getElementById('demoCorrect');
             const errorsSpan = document.getElementById('demoErrors');
             const skippedSpan = document.getElementById('demoSkipped');
@@ -323,36 +440,15 @@
             const boyPic = document.getElementById('boyPic');
             const dogPic = document.getElementById('dogPic');
 
-            console.log('Элементы найдены?', {
-                demoContainer: !!demoContainer,
-                toggleBtn: !!toggleBtn,
-                startBtn: !!startBtn,
-                checkBtn: !!checkBtn,
-                exampleDiv: !!exampleDiv,
-                answerInput: !!answerInput,
-                correctSpan: !!correctSpan,
-                errorsSpan: !!errorsSpan,
-                skippedSpan: !!skippedSpan,
-                timerSpan: !!timerSpan,
-                diffSelect: !!diffSelect,
-                opsSelect: !!opsSelect,
-                boyPic: !!boyPic,
-                dogPic: !!dogPic
-            });
+            if (!toggleBtn) return;
 
-            if (!toggleBtn) {
-                console.error('Кнопка переключения не найдена!');
-                return;
-            }
-
-            let demoState = {
+            const demoState = {
                 running: false,
                 questions: [],
                 currentIndex: 0,
                 correct: 0,
                 errors: 0,
                 skipped: 0,
-                timePerQuestion: 5,
                 timerId: null,
                 questionTimerId: null,
                 answered: false,
@@ -360,12 +456,31 @@
                 dogVisible: false
             };
 
-            // Пасхалка: клик по мальчику
+            function clearTimers() {
+                if (demoState.timerId) {
+                    clearInterval(demoState.timerId);
+                    demoState.timerId = null;
+                }
+                if (demoState.questionTimerId) {
+                    clearTimeout(demoState.questionTimerId);
+                    demoState.questionTimerId = null;
+                }
+            }
+
+            function flashExample(type, text) {
+                exampleDiv.classList.remove('is-correct', 'is-wrong');
+                if (type) exampleDiv.classList.add(type);
+                feedbackDiv.textContent = text || '';
+                setTimeout(() => {
+                    exampleDiv.classList.remove('is-correct', 'is-wrong');
+                }, 350);
+            }
+
+            // Пасхалка: 5 кликов по мальчику во время теста
             if (boyPic) {
                 boyPic.addEventListener('click', function() {
                     if (!demoState.running) return;
                     demoState.boyClickCount++;
-                    console.log('Клик по мальчику: ' + demoState.boyClickCount);
                     if (demoState.boyClickCount >= 5) {
                         demoState.boyClickCount = 0;
                         dogPic.style.display = 'inline-block';
@@ -378,7 +493,7 @@
                 });
             }
 
-            // Клик по собаке - меняем картинку на dog1.png (если есть)
+            // Клик по собаке меняет картинку на dog1.png
             if (dogPic) {
                 dogPic.addEventListener('click', function() {
                     if (demoState.dogVisible) {
@@ -389,6 +504,10 @@
                         }
                     }
                 });
+            }
+
+            function rand(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
             }
 
             function generateQuestions(count, diff, ops) {
@@ -404,6 +523,7 @@
                 for (let i = 0; i < count; i++) {
                     const op = opsList[Math.floor(Math.random() * opsList.length)];
                     let a, b, answer, symbol;
+
                     if (op === '+') {
                         a = rand(...r);
                         b = rand(...r);
@@ -416,18 +536,18 @@
                         answer = a - b;
                         symbol = '-';
                     } else if (op === '*') {
-                        const rm = (diff === 'Легкий') ? [2,5] : (diff === 'Средний' ? [2,10] : [2,20]);
+                        const rm = diff === 'Легкий' ? [2, 5] : (diff === 'Средний' ? [2, 10] : [2, 20]);
                         a = rand(...rm);
                         b = rand(...rm);
                         answer = a * b;
                         symbol = '×';
-                    } else if (op === '/') {
-                        const rm = (diff === 'Легкий') ? [2,5] : (diff === 'Средний' ? [2,10] : [2,20]);
-                        a = rand(...rm);
-                        b = rand(...rm);
-                        const product = a * b;
-                        answer = b;
-                        a = product;
+                    } else {
+                        const rm = diff === 'Легкий' ? [2, 5] : (diff === 'Средний' ? [2, 10] : [2, 20]);
+                        const divisor = rand(...rm);
+                        const quotient = rand(...rm);
+                        a = divisor * quotient;
+                        b = divisor;
+                        answer = quotient;
                         symbol = ':';
                     }
                     qs.push({ a, b, symbol, answer });
@@ -435,48 +555,58 @@
                 return qs;
             }
 
-            function rand(min, max) {
-                return Math.floor(Math.random() * (max - min + 1)) + min;
+            function setControlsRunning(isRunning) {
+                demoState.running = isRunning;
+                startBtn.disabled = isRunning;
+                stopBtn.disabled = !isRunning;
+                answerInput.disabled = !isRunning;
+                checkBtn.disabled = !isRunning;
+                diffSelect.disabled = isRunning;
+                opsSelect.disabled = isRunning;
             }
 
             function startDemo() {
                 if (demoState.running) return;
-                const count = 5; // фиксированное число примеров для демо
-                const diff = diffSelect.value;
-                const ops = opsSelect.value;
-                demoState.questions = generateQuestions(count, diff, ops);
+                clearTimers();
+
+                demoState.questions = generateQuestions(5, diffSelect.value, opsSelect.value);
                 demoState.currentIndex = 0;
                 demoState.correct = 0;
                 demoState.errors = 0;
                 demoState.skipped = 0;
-                demoState.running = true;
                 demoState.answered = false;
                 demoState.boyClickCount = 0;
 
                 correctSpan.textContent = '0';
                 errorsSpan.textContent = '0';
                 skippedSpan.textContent = '0';
+                feedbackDiv.textContent = '';
                 answerInput.value = '';
-                answerInput.disabled = false;
-                checkBtn.disabled = false;
+                setControlsRunning(true);
 
-                // Общий таймер (30 секунд для демо)
                 let totalTime = 30;
-                if (demoState.timerId) clearInterval(demoState.timerId);
+                timerSpan.textContent = 'Время: ' + totalTime + 'с';
+
                 demoState.timerId = setInterval(() => {
                     totalTime--;
-                    timerSpan.textContent = '⏱ ' + totalTime;
+                    timerSpan.textContent = 'Время: ' + Math.max(0, totalTime) + 'с';
                     if (totalTime <= 0) {
-                        clearInterval(demoState.timerId);
-                        demoState.running = false;
-                        answerInput.disabled = true;
-                        checkBtn.disabled = true;
-                        exampleDiv.textContent = '⏰ Время вышло!';
-                        alert('Демо-время истекло. Нажмите "Начать" снова.');
+                        clearTimers();
+                        setControlsRunning(false);
+                        exampleDiv.textContent = 'Время вышло';
+                        feedbackDiv.textContent = 'Нажмите «Начать», чтобы пройти демо заново.';
                     }
                 }, 1000);
 
                 showNextQuestion();
+            }
+
+            function stopDemo() {
+                if (!demoState.running) return;
+                clearTimers();
+                setControlsRunning(false);
+                exampleDiv.textContent = 'Тест остановлен';
+                feedbackDiv.textContent = 'Нажмите «Начать» для нового запуска.';
             }
 
             function showNextQuestion() {
@@ -491,12 +621,12 @@
                 answerInput.focus();
                 demoState.answered = false;
 
-                // Таймер на вопрос (5 секунд)
                 if (demoState.questionTimerId) clearTimeout(demoState.questionTimerId);
                 demoState.questionTimerId = setTimeout(() => {
                     if (!demoState.answered && demoState.running) {
                         demoState.skipped++;
                         skippedSpan.textContent = demoState.skipped;
+                        flashExample('is-wrong', `Время на пример вышло. Ответ был: ${q.answer}`);
                         demoState.currentIndex++;
                         showNextQuestion();
                     }
@@ -505,11 +635,14 @@
 
             function checkAnswer() {
                 if (!demoState.running || demoState.answered) return;
-                const q = demoState.questions[demoState.currentIndex];
-                const userAnswer = parseInt(answerInput.value, 10);
-                if (isNaN(userAnswer)) return;
+                const raw = answerInput.value.trim();
+                if (raw === '') return;
+                const userAnswer = Number(raw);
+                if (!Number.isFinite(userAnswer)) return;
 
+                const q = demoState.questions[demoState.currentIndex];
                 demoState.answered = true;
+
                 if (demoState.questionTimerId) {
                     clearTimeout(demoState.questionTimerId);
                     demoState.questionTimerId = null;
@@ -518,51 +651,36 @@
                 if (userAnswer === q.answer) {
                     demoState.correct++;
                     correctSpan.textContent = demoState.correct;
+                    flashExample('is-correct', 'Верно!');
                 } else {
                     demoState.errors++;
                     errorsSpan.textContent = demoState.errors;
+                    flashExample('is-wrong', `Неверно. Правильный ответ: ${q.answer}`);
                 }
+
                 demoState.currentIndex++;
                 showNextQuestion();
             }
 
             function finishDemo() {
-                demoState.running = false;
-                if (demoState.timerId) clearInterval(demoState.timerId);
-                if (demoState.questionTimerId) clearTimeout(demoState.questionTimerId);
-                answerInput.disabled = true;
-                checkBtn.disabled = true;
-                exampleDiv.textContent = '🏁 Тест завершён! Нажмите "Начать" снова.';
-                alert(`Демо завершено!\nПравильно: ${demoState.correct}\nОшибок: ${demoState.errors}\nПропущено: ${demoState.skipped}`);
+                clearTimers();
+                setControlsRunning(false);
+                exampleDiv.textContent = 'Демо завершено';
+                feedbackDiv.textContent = `Итог: правильно ${demoState.correct}, ошибок ${demoState.errors}, пропущено ${demoState.skipped}.`;
             }
 
-            if (startBtn) {
-                startBtn.addEventListener('click', startDemo);
-            } else {
-                console.error('Кнопка Start не найдена');
-            }
+            startBtn.addEventListener('click', startDemo);
+            stopBtn.addEventListener('click', stopDemo);
+            checkBtn.addEventListener('click', checkAnswer);
 
-            if (checkBtn) {
-                checkBtn.addEventListener('click', checkAnswer);
-            }
+            answerInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') checkAnswer();
+            });
 
-            if (answerInput) {
-                answerInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') checkAnswer();
-                });
-            }
-
-            // Показать/скрыть демо-блок
-            if (toggleBtn) {
-                toggleBtn.addEventListener('click', function() {
-                    console.log('Кнопка переключения нажата');
-                    const isActive = demoContainer.classList.toggle('active');
-                    this.textContent = isActive ? '✖ Скрыть демо' : '▶ Протестировать тренажёр (демо)';
-                    console.log('Демо-блок активен?', isActive);
-                });
-            } else {
-                console.error('Кнопка переключения не найдена!');
-            }
+            toggleBtn.addEventListener('click', function() {
+                const isActive = demoContainer.classList.toggle('active');
+                this.textContent = isActive ? 'Скрыть демо' : 'Протестировать тренажёр (демо)';
+            });
         })();
     </script>
 </body>
